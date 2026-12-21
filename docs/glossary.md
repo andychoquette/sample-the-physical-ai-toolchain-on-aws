@@ -119,6 +119,9 @@ A reference for cloud builders entering the robotics/Physical AI space. Organize
 | **KAI Scheduler** | NVIDIA's GPU-aware Kubernetes scheduler. Understands GPU topology, handles preemption, and enables multi-tenant GPU sharing. | Like Karpenter but GPU-specific — knows which pods need which GPU types. |
 | **SageMaker Training Jobs** | AWS fully managed training. You give it a container + data + instance type → it provisions hardware, trains, uploads results, terminates. No EKS needed. | This is Path A's approach. Simpler than OSMO for single-stage training. |
 | **SageMaker Pipelines** | DAG orchestration for ML workflows on SageMaker. Chain multiple training/processing steps with data dependencies. | Could replace OSMO for simpler multi-stage pipelines. |
+| **AWS Deadline Cloud** | Managed batch compute for jobs that split into many tasks. You submit a job to a queue, and the queue's fleets run its tasks. A farm holds the queues and fleets. | See [compute backends](compute-backends.md) for when to use it. |
+| **SMF / CMF** | Deadline Cloud fleet types. AWS runs the instances in a service-managed fleet. You run the hosts in a customer-managed fleet, including on-premises. | SMF is like a managed Batch compute environment. |
+| **Job bundle / OpenJD** | A folder with a job template and its scripts, which you submit to Deadline Cloud. The template format is Open Job Description (OpenJD), an open specification. | Like a Batch job definition plus its code. |
 
 ---
 
@@ -151,6 +154,7 @@ A reference for cloud builders entering the robotics/Physical AI space. Organize
 | AWS CDK | Infrastructure | Deploys all AWS resources (S3, ECR, EKS, IAM) |
 | SageMaker | Training (Path A) | Runs GR00T fine-tuning on managed GPU instances |
 | EKS | Training (Path B) | Hosts Isaac Lab + OSMO for sim-based RL |
+| Deadline Cloud | Batch compute | Runs the Quest 3 to policy pipeline, SimFoundry and GR00T fine-tuning |
 | S3 | Storage | Datasets, checkpoints, trained models |
 | ECR | Containers | Stores Docker images for training + inference |
 | CodeBuild | CI | Builds container images from Dockerfiles |

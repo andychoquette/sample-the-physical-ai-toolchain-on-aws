@@ -68,11 +68,13 @@ The flywheel consists of four pillars with an **Agentic AI Orchestration Layer**
 
 | Flywheel Stage | AWS Compute | Supporting Services |
 |----------------|-------------|---------------------|
-| **Synthetic Data Generation** | Amazon EC2 (G6e / L40S, P5 / H100) on EKS | Amazon S3, Amazon ECR, [NVIDIA NGC](https://catalog.ngc.nvidia.com/) |
-| **Model Training** | Amazon SageMaker, AWS Batch (P5 / P6 with EFA) | Amazon S3, Amazon FSx for Lustre |
-| **SIL Simulation** | Amazon EC2 (G6e GPUs) on EKS | Amazon S3, Amazon CloudWatch |
+| **Synthetic Data Generation** | Amazon EC2 (G6e / L40S, P5 / H100) on EKS, AWS Deadline Cloud (GPU fleets) | Amazon S3, Amazon ECR, [NVIDIA NGC](https://catalog.ngc.nvidia.com/) |
+| **Model Training** | Amazon SageMaker, AWS Batch (P5 / P6 with EFA), AWS Deadline Cloud (single-node fine-tuning) | Amazon S3, Amazon FSx for Lustre |
+| **SIL Simulation** | Amazon EC2 (G6e GPUs) on EKS, AWS Deadline Cloud (evaluation matrices) | Amazon S3, Amazon CloudWatch |
 | **HIL / Edge Deployment** | EKS Hybrid Nodes (Jetson, RTX workstations) | AWS Site-to-Site VPN, AWS Direct Connect |
 | **Orchestration (OSMO)** | Amazon EKS (system nodes) | Amazon RDS, ElastiCache, S3, Secrets Manager, KMS |
+
+Several stages run on more than one backend. See [Choosing a Compute Backend](docs/compute-backends.md) for when to use Deadline Cloud, Batch, SageMaker or EKS.
 
 ---
 
@@ -91,6 +93,7 @@ This toolchain supports two usage patterns depending on where you are in your Ph
 | Scenario | Recommended Approach |
 |----------|---------------------|
 | Greenfield Physical AI platform | Start with **osmo-on-aws** — it provides orchestration + compute for all stages |
+| Batch pipeline, parallel evaluation or SDG without Kubernetes | Start from **physical-ai-on-aws-deadline-cloud** and run one task per clip, scene or seed (see [compute backends](docs/compute-backends.md)) |
 | Existing pipeline, need RL training | Deploy **isaac-lab-on-aws**, submit jobs via SageMaker or Batch |
 | Existing pipeline, need imitation learning | Deploy **isaac-gr00t-on-aws**, fine-tune GR00T on your data |
 | Existing pipeline, need SDG only | Deploy **cosmos-on-aws** as a standalone service |

@@ -69,7 +69,8 @@ Both options use the **same container image** and produce the same output — fi
 - You're iterating rapidly on training configs
 
 AWS Deadline Cloud is a third option: the same training on a service-managed GPU fleet that scales to zero, with no
-VPC or container build. See [Run on AWS Deadline Cloud](#run-on-aws-deadline-cloud).
+VPC or container build. See [Run on AWS Deadline Cloud](#run-on-aws-deadline-cloud) and
+[Choosing a Compute Backend](../docs/compute-backends.md).
 
 ---
 

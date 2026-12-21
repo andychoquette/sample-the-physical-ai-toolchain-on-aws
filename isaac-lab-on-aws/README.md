@@ -69,6 +69,8 @@ Both options use the **same container image** and produce the same output — tr
 - You need custom VPC or security group configuration
 - You want to optimize for cost with EC2 pricing
 
+This component runs on SageMaker or Batch. [Choosing a Compute Backend](../docs/compute-backends.md) compares them with Deadline Cloud and EKS.
+
 ---
 
 ## Shared Prerequisites
