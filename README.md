@@ -124,11 +124,14 @@ This toolchain supports two usage patterns depending on where you are in your Ph
 | Scenario | Recommended Approach |
 |----------|---------------------|
 | Greenfield Physical AI platform | Start with **osmo-on-aws** — it provides orchestration + compute for all stages |
+| Batch pipeline, parallel evaluation or SDG without Kubernetes | Start from **deadline-cloud-on-aws** and run one task per clip, scene or seed |
 | Existing pipeline, need RL training | Deploy **isaac-lab-on-aws**, submit jobs via SageMaker or Batch |
 | Existing pipeline, need imitation learning | Deploy **isaac-gr00t-on-aws**, fine-tune GR00T on your data |
 | Existing pipeline, need SDG only | Deploy **cosmos-on-aws** as a standalone service |
 | Existing pipeline, need edge deployment | Use **jetson-edge-deployment** to package and push models |
 | Migrating from scripts to managed orchestration | Start with **osmo-on-aws**, then migrate stages incrementally |
+
+Several stages run on more than one backend. See [Choosing a Compute Backend](COMPUTE-BACKENDS.md) for when to use Deadline Cloud, Batch, SageMaker or EKS.
 
 ---
 
